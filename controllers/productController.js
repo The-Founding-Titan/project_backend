@@ -1,8 +1,13 @@
 import pool from "../config/db.js";
 
 export const getProducts = async (req, res) => {
-  const products = await pool.query("SELECT * FROM products");
-  res.json(products.rows);
+  try {
+    const result = await pool.query("SELECT * FROM products");
+    res.json(result.rows);
+  } catch (err) {
+    console.error("PRODUCT ERROR:", err);
+    res.status(500).json({ error: err.message });
+  }
 };
 
 export const addProduct = async (req, res) => {
